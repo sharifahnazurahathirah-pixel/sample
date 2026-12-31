@@ -1,566 +1,279 @@
 <!doctype html>
 <html lang="ms">
  <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kuiz Pendidikan Islam Tingkatan 2</title>
-  <script src="/_sdk/data_sdk.js"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Misi Nisbah | Matematik Tingkatan 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
   <style>
-        body {
-            box-sizing: border-box;
-        }
-        
-        .question-card {
-            transition: all 0.3s ease;
-        }
-        
-        .option-btn {
-            transition: all 0.2s ease;
-        }
-        
-        .option-btn:hover {
-            transform: translateX(8px);
-        }
-        
-        .correct {
-            background-color: #10b981 !important;
-            border-color: #059669 !important;
-        }
-        
-        .incorrect {
-            background-color: #ef4444 !important;
-            border-color: #dc2626 !important;
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.5s ease-in;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .celebration {
-            animation: celebrate 0.6s ease-out;
-        }
-        
-        @keyframes celebrate {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-    </style>
-  <style>@view-transition { navigation: auto; }</style>
+:root{--ink:#14324a;--soft:#4c677c;--bg:#e4f1f4;--line:#c5dde3;--card:#fff;--coral:#e4572e;--teal:#0f7c78;--sun:#ffc43d;--good:#1d7a46;--bad:#b3341b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:18px 16px 32px}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:18px;box-shadow:0 5px 0 var(--ink)}
+.btn{display:block;width:100%;background:var(--ink);color:#fff;border-radius:14px;padding:14px;font:600 18px Fredoka,sans-serif}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.hero{padding:14px 0 20px}
+.hero h1{font-size:clamp(44px,14vw,64px);line-height:1}
+.hero p{font-weight:700;color:var(--soft);margin-top:8px;font-size:16px}
+.blocks{display:flex;gap:5px;margin:16px 0 0;align-items:center}
+.blocks i{width:28px;height:28px;border-radius:6px;background:var(--coral);border:2px solid var(--ink)}
+.blocks i.b{background:var(--teal)}
+.blocks b{font:700 26px Fredoka;margin:0 4px}
+.levels{display:grid;gap:14px;margin-top:6px}
+.lvl{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 4px 0 var(--ink)}
+.lvl:hover{background:#fff7df}
+.num{flex:none;width:46px;height:46px;border-radius:12px;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font:700 24px Fredoka}
+.lvl .t{flex:1;min-width:0}.lvl h3{font-size:19px;font-weight:600}.lvl small{color:var(--soft);font-weight:700;display:block}
+.stars{white-space:nowrap;display:flex;gap:2px}
+.star{width:18px;height:18px;fill:#d5e3e8;stroke:var(--ink);stroke-width:1.5}.star.on{fill:var(--sun)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.icon{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center}
+.icon svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.prog{flex:1;display:flex;gap:4px}.prog i{flex:1;height:10px;border-radius:5px;background:#fff;border:1.5px solid var(--ink)}
+.prog i.ok{background:var(--good)}.prog i.no{background:var(--coral)}.prog i.now{background:var(--sun)}
+.score{font:700 20px Fredoka;min-width:44px;text-align:right}
+.note{margin:14px 0 20px;line-height:1.55;font-size:16px}
+.note p+p{margin-top:10px}
+.eg{background:#eef8f7;border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:700}
+.q{font-size:17px;font-weight:700;line-height:1.45}
+.big{font:600 clamp(24px,7.5vw,32px) Fredoka;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:18px 0 6px;text-align:center}
+.slot{min-width:54px;height:52px;padding:0 8px;border:2.5px dashed var(--soft);border-radius:12px;background:#f5fafb;font:600 26px Fredoka;display:inline-grid;place-items:center}
+.slot.act{border:2.5px solid var(--coral);background:#fff1ec}
+.slot.ok{border:2.5px solid var(--good);background:#e5f5ec}.slot.no{border:2.5px solid var(--bad);background:#fdebe6}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;gap:2px}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.pad button{background:#fff;border:2px solid var(--ink);border-radius:12px;height:50px;font:600 22px Fredoka}
+.pad button:active{background:var(--sun)}
+.pad button:disabled{opacity:.3}
+.pad .go{grid-column:span 4;background:var(--ink);color:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.opt{border:2.5px solid var(--ink);border-radius:16px;padding:18px 4px;font:600 23px Fredoka;background:#fff}
+.opt[aria-pressed=true]{background:var(--sun)}
+.opt.ok{background:#bfe8cf}.opt.no{background:#f9cabd}
+.fb{margin-top:18px;border-radius:14px;padding:14px;font-weight:700;line-height:1.6;border:2px solid}
+.fb h3{font-size:20px}.fb.ok{background:#e5f5ec;border-color:var(--good)}.fb.no{background:#fdebe6;border-color:var(--bad)}
+.fb .btn{margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:14px}
+.bar i{width:26px;height:26px;border-radius:5px;background:var(--coral);border:2px solid var(--ink)}.bar i.b{background:var(--teal)}
+.key{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:8px;font-weight:800;font-size:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;background:var(--coral);border-radius:3px;margin-right:6px}.key span+span::before{background:var(--teal)}
+.rows{display:grid;gap:10px;margin-top:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800}
+.row>div{display:flex;align-items:center;gap:6px;font:600 24px Fredoka}
+.end{text-align:center}.end h2{font-size:30px}.end .star{width:58px;height:58px}.end .stars{justify-content:center;margin:14px 0}
+.end .pts{font:700 56px Fredoka}.end .btn{margin-top:12px}
+.rows .slot{height:42px;min-width:52px;font-size:22px}.rows .fr{border:0}.rows .fr .slot:first-child{margin-bottom:4px;position:relative}.rows .fr .slot:first-child::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-7px;height:2.5px;background:var(--ink)}.rows .fr{gap:11px!important}
+@media (prefers-reduced-motion:no-preference){.fb{animation:up .25s ease}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100dvh;overflow-wrap:break-word}
+main{padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+button{touch-action:manipulation}
+.lang{flex:none;display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;height:42px}
+.lang button{padding:0 11px;font:600 16px Fredoka,sans-serif}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.opt{font-size:clamp(18px,6vw,23px)}
+@media (max-width:340px){.q{font-size:15px}.row{font-size:14px}.slot{min-width:44px}.rows .slot{min-width:44px}.top{gap:6px}.lang button{padding:0 8px}}
+@media (min-width:760px),(orientation:landscape) and (min-width:560px){
+ main{max-width:920px}
+ .levels{grid-template-columns:1fr 1fr}
+ .play{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+ .play .pad{margin-top:0}.play #ctrl>.btn{margin-top:0!important}.play #fb .fb{margin-top:0}.play #ctrl:not(:empty)+#fb .fb{margin-top:14px}
+ main.narrow{max-width:640px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .hero{padding:0 0 12px}.hero h1{font-size:36px}.blocks{display:none}.top{margin-bottom:10px}
+ .card{padding:12px}.q{font-size:15px}.big{margin:10px 0 4px}.pad{gap:6px}.pad button{height:42px}.rows{gap:5px;margin-top:8px}.rows .slot{height:34px;font-size:18px}.bar{margin-top:8px}.bar i{width:18px;height:18px}
+}
+@media (min-width:760px) and (min-height:900px){main{zoom:1.15}}
+@media (min-width:1600px) and (min-height:850px){main{zoom:1.3}}
+</style>
  </head>
- <body class="min-h-full flex items-center justify-center p-4">
-  <div id="app" class="w-full max-w-3xl"></div>
+ <body>
+  <main id="app"></main>
   <script>
-        const defaultConfig = {
-            background_color: "#f0f9ff",
-            surface_color: "#ffffff",
-            text_color: "#1e293b",
-            primary_action_color: "#0ea5e9",
-            secondary_action_color: "#64748b",
-            quiz_title: "Kuiz Pendidikan Islam Pelajaran 23",
-            quiz_subtitle: "",
-            font_family: "Inter",
-            font_size: 16
-        };
+const $=s=>document.querySelector(s), app=$('#app');
+const gcd=(a,b)=>b?gcd(b,a%b):a, hcf=a=>a.reduce(gcd), simp=a=>a.map(x=>x/hcf(a));
+const R=a=>a.join(' : ');
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let store={};try{store=JSON.parse(localStorage.getItem('misiNisbah'))||{}}catch(e){}
+let sound=store.sound!==false, lang=store.lang==='en'?1:0;
+const save=()=>{try{localStorage.setItem('misiNisbah',JSON.stringify(store))}catch(e){}};
+let ac;function beep(ok){if(!sound)return;try{ac=ac||new AudioContext();(ok?[523,659,784]:[220,165]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.17)})}catch(e){}}
 
-        const questions = [
-            {
-                id: 1,
-                question: "Siapakah nama sebenar Sayidatina Khadijah r.a.?",
-                options: [
-                    "Khadijah binti Huzaifah",
-                    "Khadijah binti Khuzaimah",
-                    "Khadijah binti Khuwailid",
-                    "Khadijah binti Umar"
-                ],
-                correct: 2
-            },
-            {
-                id: 2,
-                question: "Sayidatina Aisyah r.a. berketurunan _______________.",
-                options: [
-                    "Bani Tsaqif",
-                    "Bani Hashim",
-                    "Bani Abd Manaf",
-                    "Bangsawan Quraisy (Suku Bani Tamim)"
-                ],
-                correct: 3
-            },
-            {
-                id: 3,
-                question: "Berapakah umur wafat Sayidatina Fatimah r.a.?",
-                options: [
-                    "20 tahun",
-                    "25 tahun",
-                    "28 tahun",
-                    "30 tahun"
-                ],
-                correct: 2
-            },
-            {
-                id: 4,
-                question: "Berikut adalah iktibar daripada perjuangan Sayidatina Aisyah r.a. kecuali",
-                options: [
-                    "Bersedekah dan suka membantu",
-                    "Belajar bersungguh-sungguh hingga menjadi pakar",
-                    "Sentiasa bersabar, berdoa serta berserah diri kepada Allah SWT",
-                    "Berusaha menjadi anak yang soleh dan tegas menegakkan kebenaran"
-                ],
-                correct: 3
-            },
-            {
-                id: 5,
-                question: "Gelaran 'Al-Humaira' bagi Sayidatina Aisyah r.a. merujuk kepada ________________.",
-                options: [
-                    "Berkulit cerah",
-                    "Putih kekuningan",
-                    "Putih kemerah-merahan",
-                    "Kemerah-merahan gelap"
-                ],
-                correct: 2
-            },
-            {
-                id: 6,
-                question: "Antara berikut, yang manakah merupakan sifat utama Sayidatina Khadijah r.a.?",
-                options: [
-                    "Bijak bertindak",
-                    "Kurang bercakap",
-                    "Suka bersendirian",
-                    "Pemarah dan tegas"
-                ],
-                correct: 0
-            },
-            {
-                id: 7,
-                question: "Sumbangan Sayidatina Fatimah r.a. dalam dakwah ialah _______________________.",
-                options: [
-                    "Berjaya mendidik anak-anaknya menjadi Muslim yang soleh",
-                    "Membelanjakan semua hartanya untuk Islam",
-                    "Mengajar wanita Quraisy berniaga",
-                    "Menjadi penasihat kabilah Arab"
-                ],
-                correct: 0
-            },
-            {
-                id: 8,
-                question: "Siapakah suami kepada Sayidatina Sumaiyah r.a.?",
-                options: [
-                    "Uthman bin Affan",
-                    "Zaid bin Harithah",
-                    "Ali bin Abi Talib",
-                    "Yasir bin Amir"
-                ],
-                correct: 3
-            },
-            {
-                id: 9,
-                question: "Tokoh wanita Islam yang sanggup menggadaikan nyawa demi Islam ialah ____________________________.",
-                options: [
-                    "Sayidatina Aisyah r.a.",
-                    "Sayidatina Fatimah r.a.",
-                    "Sayidatina Khadijah r.a.",
-                    "Sayidatina Sumaiyah r.a."
-                ],
-                correct: 3
-            },
-            {
-                id: 10,
-                question: "Apakah kedudukan Sayidatina Fatimah r.a. dalam keluarga?",
-                options: [
-                    "Puteri bongsu Rasulullah SAW dan Sayidatina Khadijah r.a.",
-                    "Puteri sulung Rasulullah SAW dan Sayidatina Khadijah r.a.",
-                    "Puteri kedua Rasulullah SAW dan Sayidatina Khadijah r.a.",
-                    "Puteri keempat Rasulullah SAW dan Sayidatina Khadijah r.a."
-                ],
-                correct: 0
-            }
-        ];
+/* Setiap teks: [BM, English] */
+const t=x=>Array.isArray(x)?x[lang]:x, L=(m,e)=>[m,e][lang];
+/* Aras 1: unit sama, kemudian nisbah termudah */
+const U=(bm,en,shown,conv,unit)=>({type:'fill',prompt:['Tulis dalam bentuk nisbah termudah.<br>'+bm,'Write as a ratio in its simplest form.<br>'+en],n:conv.length,ans:simp(conv),
+ hint:['Tukar semua kuantiti kepada unit yang sama dahulu.','Change all quantities to the same unit first.'],
+ sol:[0,1].map(i=>`${shown[i]}<br>= ${R(conv.map(v=>v+' '+unit[i]))}<br>= ${R(simp(conv))}${hcf(conv)>1?` (${['bahagi','divide by'][i]} ${hcf(conv)})`:''}`)});
+const same=x=>[x,x];
+const L1=[
+ U('40 saat kepada 2 minit','40 seconds to 2 minutes',['40 saat : 2 minit','40 seconds : 2 minutes'],[40,120],['saat','s']),
+ U('3 hari kepada 2 minggu','3 days to 2 weeks',['3 hari : 2 minggu','3 days : 2 weeks'],[3,14],['hari','days']),
+ U('750 g kepada 2 kg','750 g to 2 kg',same('750 g : 2 kg'),[750,2000],['g','g']),
+ U('RM2.40 kepada 80 sen','RM2.40 to 80 sen',same('RM2.40 : 80 sen'),[240,80],['sen','sen']),
+ U('Sebotol jus 1.5 <i>l</i>, segelas susu 500 m<i>l</i> dan sebekas air 2 <i>l</i>. Cari nisbah jus : susu : air.','A 1.5 <i>l</i> bottle of juice, a 500 m<i>l</i> glass of milk and a 2 <i>l</i> jug of water. Find juice : milk : water.',same('1.5 l : 500 ml : 2 l'),[1500,500,2000],['ml','ml']),
+ U('Hana berlatih renang 2 jam, berbasikal 40 minit dan berjoging 80 minit. Cari nisbah renang : basikal : joging.','Hana swims for 2 hours, cycles for 40 minutes and jogs for 80 minutes. Find swim : cycle : jog.',['2 jam : 40 minit : 80 minit','2 hours : 40 minutes : 80 minutes'],[120,40,80],['minit','min']),
+ U('Panjang semut 5 mm, lebah 2 cm dan belalang 3.5 cm. Cari nisbah semut : lebah : belalang.','An ant is 5 mm long, a bee 2 cm and a grasshopper 3.5 cm. Find ant : bee : grasshopper.',same('5 mm : 2 cm : 3.5 cm'),[5,20,35],['mm','mm']),
+ U('Umur seekor anak kucing 9 bulan dan umur ibunya 2 tahun. Cari nisbah umur anak : ibu.','A kitten is 9 months old and its mother is 2 years old. Find the ratio kitten : mother.',['9 bulan : 2 tahun','9 months : 2 years'],[9,24],['bulan','months']),
+ U('600 m kepada 1.2 km kepada 3 km','600 m to 1.2 km to 3 km',same('600 m : 1.2 km : 3 km'),[600,1200,3000],['m','m'])];
 
-        let currentQuestion = 0;
-        let score = 0;
-        let answered = false;
-        let quizCompleted = false;
-        let isSubmitting = false;
+/* Aras 2: pilih dua nisbah setara */
+const L2=[
+ ['Kantin menjual nasi lemak dan mi goreng','A canteen sells nasi lemak and fried noodles',[8,20],[[2,5],[24,60]],[[4,12],[10,22]]],
+ ['Pasukan pengakap memasang khemah biru dan khemah hijau','Scouts put up blue tents and green tents',[9,15],[[3,5],[27,45]],[[5,3],[12,18]]],
+ ['Sebuah akuarium mengandungi ikan gapi dan ikan emas','An aquarium holds guppies and goldfish',[16,28],[[4,7],[32,56]],[[8,12],[18,30]]],
+ ['Sebuah kedai bunga menggubah mawar dan lili','A florist arranges roses and lilies',[30,12],[[5,2],[60,24]],[[6,3],[32,14]]],
+ ['Farah mencampurkan cat merah dan cat kuning','Farah mixes red paint and yellow paint',[22,33],[[2,3],[44,66]],[[3,4],[24,35]]],
+ ['Pak Din memelihara ayam dan itik','Pak Din keeps chickens and ducks',[45,20],[[9,4],[90,40]],[[8,3],[50,25]]],
+ ['Kelab robotik mempunyai ahli Tingkatan 1 dan Tingkatan 2','A robotics club has Form 1 and Form 2 members',[12,32],[[3,8],[36,96]],[[6,14],[14,34]]],
+ ['Stor sukan menyimpan bola sepak dan bola jaring','A sports store keeps footballs and netballs',[26,39],[[2,3],[52,78]],[[4,5],[28,41]]]
+].map(([bm,en,g,c,w])=>({type:'pick',prompt:[`${bm} dalam nisbah <b>${R(g)}</b>.<br>Pilih <b>dua</b> nisbah yang setara.`,`${en} in the ratio <b>${R(g)}</b>.<br>Choose <b>two</b> equivalent ratios.`],opts:shuffle([...c,...w].map(v=>({t:R(v),ok:v[0]*g[1]===v[1]*g[0]}))),
+ hint:['Darab atau bahagi setiap bahagian dengan nombor yang sama.','Multiply or divide every part by the same number.'],
+ sol:[0,1].map(i=>c.map(v=>v[0]<g[0]?`${R(g)} = ${R(v)} (${['bahagi','divide by'][i]} ${g[0]/v[0]})`:`${R(g)} = ${R(v)} (${['darab','multiply by'][i]} ${v[0]/g[0]})`).join('<br>'))}));
 
-        const dataHandler = {
-            onDataChanged(data) {
-                // No UI updates needed for write-only quiz
-            }
-        };
+/* Aras 3: lengkapkan nisbah setara */
+const L3=[
+ [[3,8],[18,48],[0]],[[9,4],[63,28],[1]],[[44,16],[11,4],[1]],[[27,63],[3,7],[0]],[[5,9],[60,108],[1]],
+ [[3,4,11],[15,20,55],[0,2]],[[8,3,5],[56,21,35],[0,1]],[[20,35,50],[4,7,10],[0,1]],[[54,36,63],[6,4,7],[0,2]]
+].map(([a,b,h])=>{const up=b[0]>a[0],k=up?b[0]/a[0]:a[0]/b[0];return{type:'fill',prompt:['Lengkapkan nisbah setara.','Complete the equivalent ratio.'],left:R(a)+' =',n:a.length,show:b.map((v,i)=>h.includes(i)?null:v),ans:h.map(i=>b[i]),
+ hint:['Cari pasangan yang diketahui. Nombor itu didarab atau dibahagi dengan berapa?','Find a pair you know. What was that number multiplied or divided by?'],
+ sol:[`Setiap bahagian ${up?'didarab':'dibahagi'} dengan ${k}.<br>${R(a)} = ${R(b)}`,`Every part is ${up?'multiplied':'divided'} by ${k}.<br>${R(a)} = ${R(b)}`]}});
 
-        async function onConfigChange(config) {
-            const customFont = config.font_family || defaultConfig.font_family;
-            const baseSize = config.font_size || defaultConfig.font_size;
-            const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+/* Aras 4: bentuk termudah */
+const HCF=['Bahagi dengan Faktor Sepunya Terbesar (FSTB).','Divide by the Highest Common Factor (HCF).'];
+const LCM=(x,n)=>[`Darab dengan GSTK bagi ${x[0]}, iaitu ${n}.`,`Multiply by the LCM of ${x[1]}, which is ${n}.`];
+const DEC=n=>[`Darab ${n} untuk jadikan nombor bulat.`,`Multiply by ${n} to get whole numbers.`];
+const PCT=['Tulis nisbah tanpa simbol %.','Write the ratio without the % symbol.'];
+const S=(shown,whole,how)=>({type:'fill',prompt:['Ungkapkan dalam bentuk termudah.','Express in its simplest form.'],left:shown+' =',n:whole.length,ans:simp(whole),hint:how,
+ sol:[0,1].map(i=>`${how[i]}<br>${R(whole)}${hcf(whole)>1?`<br>= ${R(simp(whole))} (${['bahagi FSTB,','divide by HCF,'][i]} ${hcf(whole)})`:''}`)});
+const L4=[
+ S('22 : 55',[22,55],HCF),S('36 : 60 : 84',[36,60,84],HCF),
+ S(`${F(5,6)} : ${F(3,4)}`,[10,9],LCM(['6 dan 4','6 and 4'],12)),
+ S(`${F(2,7)} : ${F(1,2)}`,[4,7],LCM(['7 dan 2','7 and 2'],14)),
+ S(`${F(1,4)} : ${F(3,8)} : ${F(5,16)}`,[4,6,5],LCM(['4, 8 dan 16','4, 8 and 16'],16)),
+ S('0.35 : 0.56',[35,56],DEC(100)),S('0.12 : 0.30 : 0.42',[12,30,42],DEC(100)),S('1.6 : 2.8 : 4.4',[16,28,44],DEC(10)),
+ S('55% : 25% : 40%',[55,25,40],PCT),S('84% : 36% : 60%',[84,36,60],PCT)];
 
-            document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
-            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+/* Aras 5: bahagian kepada jumlah */
+const L5=[
+ [['bilangan kucing kepada arnab di pusat jagaan haiwan','the number of cats to rabbits at an animal shelter'],['Kucing','Cats'],['Arnab','Rabbits'],3,7],
+ [['isi padu jus mangga kepada jus oren dalam suatu minuman','the volume of mango juice to orange juice in a drink'],['Mangga','Mango'],['Oren','Orange'],1,4],
+ [['perlawanan yang dimenangi kepada yang kalah','matches won to matches lost'],['Menang','Won'],['Kalah','Lost'],4,1],
+ [['bilangan pen merah kepada pen hitam','the number of red pens to black pens'],['Merah','Red'],['Hitam','Black'],9,16],
+ [['jisim rambutan kepada manggis','the mass of rambutans to mangosteens'],['Rambutan','Rambutans'],['Manggis','Mangosteens'],3,5],
+ [['wang saku Mei Ling yang disimpan kepada yang dibelanjakan',"Mei Ling's pocket money saved to money spent"],['Simpan','Saved'],['Belanja','Spent'],7,13],
+ [['bilangan buku cerita kepada komik di rak Ravi',"storybooks to comics on Ravi's shelf"],['Cerita','Storybooks'],['Komik','Comics'],2,3],
+ [['jisim simen kepada pasir dalam suatu bancuhan','the mass of cement to sand in a mix'],['Simen','Cement'],['Pasir','Sand'],1,3]
+].map(([d,x,y,a,b])=>({type:'part',x,y,a,b,ans:[a,a+b,a,a+b,a/(a+b),a*100/(a+b)],
+ prompt:[0,1].map(i=>[`Nisbah ${d[0]} ialah <b>${a} : ${b}</b>.<br>Cari nisbah <b>${x[0].toLowerCase()} kepada jumlah</b>, kemudian tukarkannya.`,`The ratio of ${d[1]} is <b>${a} : ${b}</b>.<br>Find the ratio of <b>${x[1].toLowerCase()} to the total</b>, then convert it.`][i]),
+ hint:[`Jumlah bahagian = ${a} + ${b}. Perpuluhan = pengangka ÷ penyebut. Peratus = perpuluhan × 100%.`,`Total parts = ${a} + ${b}. Decimal = numerator ÷ denominator. Percentage = decimal × 100%.`],
+ sol:[0,1].map(i=>`${x[i]} : ${['jumlah','total'][i]} = ${a} : (${a} + ${b}) = ${a} : ${a+b}<br>${['Pecahan','Fraction'][i]} ${a}/${a+b}<br>${['Perpuluhan','Decimal'][i]} ${a} ÷ ${a+b} = ${a/(a+b)}<br>${['Peratusan','Percentage'][i]} ${a/(a+b)} × 100% = ${a*100/(a+b)}%`)}));
 
-            const appElement = document.getElementById('app');
-            if (appElement) {
-                appElement.style.color = config.text_color || defaultConfig.text_color;
-            }
-
-            const titleElement = document.getElementById('quiz-title');
-            if (titleElement) {
-                titleElement.textContent = config.quiz_title || defaultConfig.quiz_title;
-                titleElement.style.fontSize = `${baseSize * 2}px`;
-                titleElement.style.color = config.text_color || defaultConfig.text_color;
-            }
-
-            const subtitleElement = document.getElementById('quiz-subtitle');
-            if (subtitleElement) {
-                subtitleElement.textContent = config.quiz_subtitle || defaultConfig.quiz_subtitle;
-                subtitleElement.style.fontSize = `${baseSize * 1.125}px`;
-                subtitleElement.style.color = config.text_color || defaultConfig.text_color;
-            }
-
-            const cards = document.querySelectorAll('.question-card');
-            cards.forEach(card => {
-                card.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
-            });
-
-            const questionText = document.getElementById('question-text');
-            if (questionText) {
-                questionText.style.fontSize = `${baseSize * 1.25}px`;
-                questionText.style.color = config.text_color || defaultConfig.text_color;
-            }
-
-            const progressText = document.getElementById('progress-text');
-            if (progressText) {
-                progressText.style.fontSize = `${baseSize * 0.875}px`;
-                progressText.style.color = config.text_color || defaultConfig.text_color;
-            }
-
-            const options = document.querySelectorAll('.option-btn');
-            options.forEach(option => {
-                if (!option.classList.contains('correct') && !option.classList.contains('incorrect')) {
-                    option.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
-                    option.style.borderColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-                    option.style.color = config.text_color || defaultConfig.text_color;
-                }
-                option.style.fontSize = `${baseSize}px`;
-            });
-
-            const primaryButtons = document.querySelectorAll('.primary-btn');
-            primaryButtons.forEach(btn => {
-                btn.style.backgroundColor = config.primary_action_color || defaultConfig.primary_action_color;
-                btn.style.fontSize = `${baseSize}px`;
-            });
-
-            const secondaryButtons = document.querySelectorAll('.secondary-btn');
-            secondaryButtons.forEach(btn => {
-                btn.style.backgroundColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-                btn.style.fontSize = `${baseSize}px`;
-            });
-
-            const labels = document.querySelectorAll('.form-label');
-            labels.forEach(label => {
-                label.style.fontSize = `${baseSize * 0.875}px`;
-                label.style.color = config.text_color || defaultConfig.text_color;
-            });
-
-            const inputs = document.querySelectorAll('input[type="text"]');
-            inputs.forEach(input => {
-                input.style.fontSize = `${baseSize}px`;
-                input.style.borderColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-            });
-
-            const resultTitle = document.getElementById('result-title');
-            if (resultTitle) {
-                resultTitle.style.fontSize = `${baseSize * 2}px`;
-                resultTitle.style.color = config.text_color || defaultConfig.text_color;
-            }
-
-            const scoreDisplay = document.getElementById('score-display');
-            if (scoreDisplay) {
-                scoreDisplay.style.fontSize = `${baseSize * 3}px`;
-                scoreDisplay.style.color = config.primary_action_color || defaultConfig.primary_action_color;
-            }
-
-            const resultText = document.getElementById('result-text');
-            if (resultText) {
-                resultText.style.fontSize = `${baseSize * 1.125}px`;
-                resultText.style.color = config.text_color || defaultConfig.text_color;
-            }
-        }
-
-
-
-        function renderQuestion() {
-            const config = window.elementSdk?.config || defaultConfig;
-            const customFont = config.font_family || defaultConfig.font_family;
-            const baseSize = config.font_size || defaultConfig.font_size;
-            const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-            
-            answered = false;
-            const question = questions[currentQuestion];
-            
-            document.getElementById('app').innerHTML = `
-                <div class="text-center mb-6 fade-in">
-                    <h1 id="quiz-title" class="font-bold mb-1" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 1.5}px; color: ${config.text_color || defaultConfig.text_color}">${config.quiz_title || defaultConfig.quiz_title}</h1>
-                    <p id="quiz-subtitle" class="text-sm" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 0.875}px; color: ${config.text_color || defaultConfig.text_color}">${config.quiz_subtitle || defaultConfig.quiz_subtitle}</p>
-                </div>
-                <div class="question-card bg-white rounded-2xl shadow-xl p-8 fade-in" style="background-color: ${config.surface_color || defaultConfig.surface_color}">
-                    <div class="mb-6">
-                        <div class="flex justify-between items-center mb-4">
-                            <span id="progress-text" class="font-medium" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 0.875}px; color: ${config.text_color || defaultConfig.text_color}">Soalan ${currentQuestion + 1} / ${questions.length}</span>
-                            <span class="font-bold" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 0.875}px; color: ${config.text_color || defaultConfig.text_color}">Markah: ${score}</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div class="h-2.5 rounded-full transition-all duration-300" style="width: ${((currentQuestion + 1) / questions.length) * 100}%; background-color: ${config.primary_action_color || defaultConfig.primary_action_color}"></div>
-                        </div>
-                    </div>
-                    
-                    <h2 id="question-text" class="font-bold mb-8" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 1.25}px; color: ${config.text_color || defaultConfig.text_color}">${question.question}</h2>
-                    
-                    <div class="space-y-3" id="options-container">
-                        ${question.options.map((option, index) => `
-                            <button 
-                                onclick="selectAnswer(${index})"
-                                class="option-btn w-full text-left px-6 py-4 border-2 rounded-lg font-medium hover:shadow-md"
-                                style="background-color: ${config.surface_color || defaultConfig.surface_color}; border-color: ${config.secondary_action_color || defaultConfig.secondary_action_color}; color: ${config.text_color || defaultConfig.text_color}; font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize}px"
-                            >
-                                ${String.fromCharCode(65 + index)}. ${option}
-                            </button>
-                        `).join('')}
-                    </div>
-                    
-                    <div id="feedback" class="mt-6 min-h-[60px]"></div>
-                    
-                    <button 
-                        id="next-btn"
-                        onclick="nextQuestion()"
-                        class="primary-btn w-full text-white font-semibold py-4 rounded-lg mt-6 opacity-50 cursor-not-allowed"
-                        style="background-color: ${config.primary_action_color || defaultConfig.primary_action_color}; font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize}px"
-                        disabled
-                    >
-                        ${currentQuestion === questions.length - 1 ? 'Selesai' : 'Soalan Seterusnya'}
-                    </button>
-                </div>
-            `;
-        }
-
-        function selectAnswer(selectedIndex) {
-            if (answered) return;
-            
-            answered = true;
-            const config = window.elementSdk?.config || defaultConfig;
-            const customFont = config.font_family || defaultConfig.font_family;
-            const baseSize = config.font_size || defaultConfig.font_size;
-            const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-            const question = questions[currentQuestion];
-            const buttons = document.querySelectorAll('.option-btn');
-            
-            buttons.forEach((btn, index) => {
-                btn.disabled = true;
-                btn.style.cursor = 'not-allowed';
-                
-                if (index === question.correct) {
-                    btn.classList.add('correct');
-                    btn.style.backgroundColor = '#10b981';
-                    btn.style.borderColor = '#059669';
-                    btn.style.color = '#ffffff';
-                }
-                
-                if (index === selectedIndex && selectedIndex !== question.correct) {
-                    btn.classList.add('incorrect');
-                    btn.style.backgroundColor = '#ef4444';
-                    btn.style.borderColor = '#dc2626';
-                    btn.style.color = '#ffffff';
-                }
-            });
-            
-            const isCorrect = selectedIndex === question.correct;
-            if (isCorrect) {
-                score++;
-            }
-            
-            const feedback = document.getElementById('feedback');
-            feedback.innerHTML = `
-                <div class="p-4 rounded-lg ${isCorrect ? 'bg-green-100 border-2 border-green-400' : 'bg-red-100 border-2 border-red-400'}">
-                    <p class="font-semibold ${isCorrect ? 'text-green-700' : 'text-red-700'}" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize}px">
-                        ${isCorrect ? '✓ Betul!' : '✗ Tidak betul'}
-                    </p>
-                    ${!isCorrect ? `<p class="mt-2 text-green-700" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 0.875}px">Jawapan yang betul: ${String.fromCharCode(65 + question.correct)}. ${question.options[question.correct]}</p>` : ''}
-                </div>
-            `;
-            
-            const nextBtn = document.getElementById('next-btn');
-            nextBtn.disabled = false;
-            nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            nextBtn.classList.add('hover:opacity-90');
-        }
-
-        function nextQuestion() {
-            if (currentQuestion < questions.length - 1) {
-                currentQuestion++;
-                renderQuestion();
-            } else {
-                showResults();
-            }
-        }
-
-        async function showResults() {
-            if (isSubmitting) return;
-            
-            isSubmitting = true;
-            quizCompleted = true;
-            const percentage = Math.round((score / questions.length) * 100);
-            const config = window.elementSdk?.config || defaultConfig;
-            const customFont = config.font_family || defaultConfig.font_family;
-            const baseSize = config.font_size || defaultConfig.font_size;
-            const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-            
-            let emoji = '🌟';
-            let message = 'Cemerlang!';
-            if (percentage < 50) {
-                emoji = '💪';
-                message = 'Teruskan usaha!';
-            } else if (percentage < 75) {
-                emoji = '👍';
-                message = 'Bagus!';
-            }
-            
-            document.getElementById('app').innerHTML = `
-                <div class="question-card bg-white rounded-2xl shadow-xl p-8 fade-in celebration" style="background-color: ${config.surface_color || defaultConfig.surface_color}">
-                    <div class="text-center">
-                        <div class="text-7xl mb-4">${emoji}</div>
-                        <h2 id="result-title" class="font-bold mb-4" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 2}px; color: ${config.text_color || defaultConfig.text_color}">${message}</h2>
-                        <p class="mb-2" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 1.125}px; color: ${config.text_color || defaultConfig.text_color}">Tahniah!</p>
-                        
-                        <div class="my-8 p-6 rounded-xl" style="background-color: ${config.background_color || defaultConfig.background_color}">
-                            <p id="score-display" class="font-bold mb-2" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 3}px; color: ${config.primary_action_color || defaultConfig.primary_action_color}">${score} / ${questions.length}</p>
-                            <p id="result-text" class="font-medium" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 1.125}px; color: ${config.text_color || defaultConfig.text_color}">Peratusan: ${percentage}%</p>
-                        </div>
-                        
-                        <div id="save-message" class="mb-4 p-3 bg-blue-100 border-2 border-blue-400 text-blue-700 rounded-lg" style="font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize * 0.875}px">
-                            Menyimpan keputusan...
-                        </div>
-                        
-                        <button 
-                            onclick="restartQuiz()"
-                            class="primary-btn w-full text-white font-semibold py-4 rounded-lg hover:opacity-90 transition-opacity"
-                            style="background-color: ${config.primary_action_color || defaultConfig.primary_action_color}; font-family: ${customFont}, ${baseFontStack}; font-size: ${baseSize}px"
-                        >
-                            Cuba Lagi
-                        </button>
-                    </div>
-                </div>
-            `;
-
-            const result = await window.dataSdk.create({
-                score: score,
-                total_questions: questions.length,
-                completed_at: new Date().toISOString()
-            });
-
-            const saveMessage = document.getElementById('save-message');
-            if (result.isOk) {
-                saveMessage.className = 'mb-4 p-3 bg-green-100 border-2 border-green-400 text-green-700 rounded-lg';
-                saveMessage.textContent = '✓ Keputusan anda telah disimpan!';
-                saveMessage.style.fontFamily = `${customFont}, ${baseFontStack}`;
-                saveMessage.style.fontSize = `${baseSize * 0.875}px`;
-            } else {
-                saveMessage.className = 'mb-4 p-3 bg-red-100 border-2 border-red-400 text-red-700 rounded-lg';
-                saveMessage.textContent = '✗ Gagal menyimpan keputusan. Sila cuba lagi.';
-                saveMessage.style.fontFamily = `${customFont}, ${baseFontStack}`;
-                saveMessage.style.fontSize = `${baseSize * 0.875}px`;
-            }
-            
-            isSubmitting = false;
-        }
-
-        function restartQuiz() {
-            currentQuestion = 0;
-            score = 0;
-            answered = false;
-            quizCompleted = false;
-            renderQuestion();
-        }
-
-        async function init() {
-            const initResult = await window.dataSdk.init(dataHandler);
-            if (!initResult.isOk) {
-                console.error("Failed to initialize data SDK");
-            }
-
-            if (window.elementSdk) {
-                window.elementSdk.init({
-                    defaultConfig,
-                    onConfigChange,
-                    mapToCapabilities: (config) => ({
-                        recolorables: [
-                            {
-                                get: () => config.background_color || defaultConfig.background_color,
-                                set: (value) => {
-                                    config.background_color = value;
-                                    window.elementSdk.setConfig({ background_color: value });
-                                }
-                            },
-                            {
-                                get: () => config.surface_color || defaultConfig.surface_color,
-                                set: (value) => {
-                                    config.surface_color = value;
-                                    window.elementSdk.setConfig({ surface_color: value });
-                                }
-                            },
-                            {
-                                get: () => config.text_color || defaultConfig.text_color,
-                                set: (value) => {
-                                    config.text_color = value;
-                                    window.elementSdk.setConfig({ text_color: value });
-                                }
-                            },
-                            {
-                                get: () => config.primary_action_color || defaultConfig.primary_action_color,
-                                set: (value) => {
-                                    config.primary_action_color = value;
-                                    window.elementSdk.setConfig({ primary_action_color: value });
-                                }
-                            },
-                            {
-                                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
-                                set: (value) => {
-                                    config.secondary_action_color = value;
-                                    window.elementSdk.setConfig({ secondary_action_color: value });
-                                }
-                            }
-                        ],
-                        borderables: [],
-                        fontEditable: {
-                            get: () => config.font_family || defaultConfig.font_family,
-                            set: (value) => {
-                                config.font_family = value;
-                                window.elementSdk.setConfig({ font_family: value });
-                            }
-                        },
-                        fontSizeable: {
-                            get: () => config.font_size || defaultConfig.font_size,
-                            set: (value) => {
-                                config.font_size = value;
-                                window.elementSdk.setConfig({ font_size: value });
-                            }
-                        }
-                    }),
-                    mapToEditPanelValues: (config) => new Map([
-                        ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
-                        ["quiz_subtitle", config.quiz_subtitle || defaultConfig.quiz_subtitle]
-                    ])
-                });
-            }
-
-            renderQuestion();
-            await onConfigChange(window.elementSdk?.config || defaultConfig);
-        }
-
-        init();
-    </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a1c88b3d0be16ee',t:'MTc2MzY4OTgwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+const eg=x=>`<div class="eg">${x}</div>`;
+const LEVELS=[
+ {name:['Samakan Unit','Match the Units'],sub:['Tulis nisbah a : b dan a : b : c','Write ratios a : b and a : b : c'],pool:L1,note:[
+  '<p><b>Nisbah</b> ialah perbandingan antara dua atau lebih kuantiti yang mempunyai <b>unit ukuran yang sama</b>.</p><p>Ditulis sebagai a : b (atau '+F('a','b')+') dan a : b : c. Nisbah tiga kuantiti tidak boleh ditulis sebagai pecahan.</p>'+eg('50 sen kepada RM2<br>= 50 sen : 200 sen<br>= 1 : 4'),
+  '<p>A <b>ratio</b> compares two or more quantities that have the <b>same unit of measurement</b>.</p><p>It is written as a : b (or '+F('a','b')+') and a : b : c. A ratio of three quantities cannot be written as a fraction.</p>'+eg('50 sen to RM2<br>= 50 sen : 200 sen<br>= 1 : 4')]},
+ {name:['Cari Kembar','Find the Twins'],sub:['Kenal pasti nisbah setara','Spot equivalent ratios'],pool:L2,note:[
+  '<p><b>Nisbah setara</b> mempunyai nilai yang sama. Ia diperoleh dengan mendarab atau membahagi <b>setiap bahagian</b> dengan nombor yang sama.</p>'+eg('6 : 10 = 3 : 5 (bahagi 2)<br>6 : 10 = 24 : 40 (darab 4)'),
+  '<p><b>Equivalent ratios</b> have the same value. You get them by multiplying or dividing <b>every part</b> by the same number.</p>'+eg('6 : 10 = 3 : 5 (divide by 2)<br>6 : 10 = 24 : 40 (multiply by 4)')]},
+ {name:['Isi Petak','Fill the Boxes'],sub:['Lengkapkan nisbah setara','Complete equivalent ratios'],pool:L3,note:[
+  '<p>Cari bahagian yang diketahui pada kedua-dua nisbah. Tentukan nombor pendarab atau pembahagi, kemudian gunakannya pada semua bahagian.</p>'+eg('4 : 3 : 7 = 12 : 9 : 21<br>setiap bahagian × 3'),
+  '<p>Find a part you know in both ratios. Work out the multiplier or divisor, then use it on every part.</p>'+eg('4 : 3 : 7 = 12 : 9 : 21<br>every part × 3')]},
+ {name:['Paling Ringkas','Simplest Form'],sub:['Nombor bulat, pecahan, perpuluhan, %','Whole numbers, fractions, decimals, %'],pool:L4,note:[
+  '<p>Nisbah dalam <b>bentuk termudah</b> tiada faktor sepunya selain 1.</p><p>Bahagi dengan <b>FSTB</b>, atau darab dengan <b>GSTK</b> (untuk pecahan).</p>'+eg('20 : 28 = 5 : 7 (bahagi 4)<br>0.06 : 0.15 = 6 : 15 = 2 : 5'),
+  '<p>A ratio in its <b>simplest form</b> has no common factor other than 1.</p><p>Divide by the <b>HCF</b>, or multiply by the <b>LCM</b> (for fractions).</p>'+eg('20 : 28 = 5 : 7 (divide by 4)<br>0.06 : 0.15 = 6 : 15 = 2 : 5')]},
+ {name:['Bahagian dan Jumlah','Part and Total'],sub:['Nisbah ke pecahan, perpuluhan, %','Ratio to fraction, decimal, %'],pool:L5,note:[
+  '<p>Untuk membandingkan satu bahagian dengan jumlah, <b>tambah semua bahagian</b> dahulu.</p>'+eg('Epal : Pisang = 3 : 2<br>Epal : jumlah = 3 : 5<br>= '+F(3,5)+' = 0.6 = 60%'),
+  '<p>To compare one part with the total, <b>add all the parts</b> first.</p>'+eg('Apples : Bananas = 3 : 2<br>Apples : total = 3 : 5<br>= '+F(3,5)+' = 0.6 = 60%')]}];
+const PER=5;
+const star=n=>`<span class="stars" role="img" aria-label="${n} / 3 ${L('bintang','stars')}">${[1,2,3].map(i=>`<svg class="star ${i<=n?'on':''}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`).join('')}</span>`;
+let G, screen=home;
+const langBtn=()=>`<div class="lang" role="group" aria-label="Bahasa / Language">${['BM','EN'].map((x,i)=>`<button data-lang="${i}" aria-pressed="${lang===i}">${x}</button>`).join('')}</div>`;
+function setLang(i){lang=i;store.lang=i?'en':'bm';save();document.documentElement.lang=i?'en':'ms';const y=scrollY;screen(true);scrollTo(0,y)}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(+b.dataset.lang)});
+const backBtn=()=>`<button class="icon" id="back" aria-label="${L('Kembali ke menu','Back to menu')}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>`;
+function home(){
+ screen=home;G=null;app.className='';
+ app.innerHTML=`<div class="top"><div style="flex:1;font-weight:800">${L('Matematik Tingkatan 1','Form 1 Mathematics')}</div>${langBtn()}<button class="icon" id="snd" aria-label="${L('Bunyi','Sound')}" aria-pressed="${sound}"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>${sound?'<path d="M17 8.5a5 5 0 010 7"/>':'<path d="M16 9l6 6M22 9l-6 6"/>'}</svg></button></div>
+ <header class="hero"><h1>${L('Misi Nisbah','Ratio Quest')}</h1><p>${L('Lengkapkan 5 aras dan kumpul 15 bintang.','Clear 5 levels and collect 15 stars.')}</p><div class="blocks" aria-hidden="true"><i></i><i></i><i></i><b>:</b><i class="b"></i><i class="b"></i></div></header>
+ <div class="levels">${LEVELS.map((l,i)=>`<button class="lvl" data-l="${i}"><span class="num">${i+1}</span><span class="t"><h3>${t(l.name)}</h3><small>${t(l.sub)}</small></span>${star(store['s'+i]||0)}</button>`).join('')}</div>`;
+ $('#snd').onclick=()=>{sound=store.sound=!sound;save();home()};
+ document.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>intro(+b.dataset.l));
+}
+function intro(i){const l=LEVELS[i];screen=()=>intro(i);G=null;app.className='narrow';
+ app.innerHTML=`<div class="top">${backBtn()}<b class="f" style="font-size:19px;flex:1;min-width:0">${L('Aras','Level')} ${i+1}: ${t(l.name)}</b>${langBtn()}</div><div class="card note">${t(l.note)}</div><button class="btn" id="start">${L(`Mula (${PER} soalan)`,`Start (${PER} questions)`)}</button>`;
+ $('#back').onclick=home;$('#start').onclick=()=>{G={l:i,qs:shuffle(l.pool).slice(0,PER),i:0,score:0,res:[]};question()};if(!G)scrollTo(0,0);
+}
+function question(keep){
+ const q=G.qs[G.i];screen=question;app.className='';
+ if(keep!==true){G.tries=0;G.done=false;G.ok=false;G.pts=0;G.vals=q.type==='pick'?[]:q.ans.map(()=>'');G.act=0;G.marks=[];G.fb=null}
+ app.innerHTML=`<div class="top">${backBtn()}<div class="prog" aria-label="${L('Soalan','Question')} ${G.i+1} / ${PER}">${G.qs.map((_,k)=>`<i class="${G.res[k]===true?'ok':G.res[k]===false?'no':k===G.i?'now':''}"></i>`).join('')}</div><span class="score">${G.score}</span>${langBtn()}</div>
+ <div class="play"><div class="card"><p class="q">${t(q.prompt)}</p><div id="area"></div></div><div><div id="ctrl"></div><div id="fb" aria-live="polite"></div></div></div>`;
+ $('#back').onclick=home;draw();controls();feedback();if(keep!==true)scrollTo(0,0);
+}
+function feedback(){
+ const q=G.qs[G.i],F_=$('#fb');
+ if(!G.fb){F_.innerHTML='';return}
+ if(G.fb==='retry'){F_.innerHTML=`<div class="fb no"><h3>${L('Belum tepat. Cuba sekali lagi.','Not quite. Try once more.')}</h3>${L('Petunjuk','Hint')}: ${t(q.hint)}</div>`;return}
+ F_.innerHTML=`<div class="fb ${G.ok?'ok':'no'}"><h3>${G.ok?L(`Betul! +${G.pts} mata`,`Correct! +${G.pts} points`):L('Jom lihat cara penyelesaian',"Let's see the solution")}</h3>${t(q.sol)}<button class="btn" id="next">${G.i<PER-1?L('Soalan seterusnya','Next question'):L('Lihat keputusan','See results')}</button></div>`;
+ $('#next').onclick=()=>{++G.i<PER?question():end()};
+}
+const slot=k=>`<button class="slot ${G.marks[k]||(k===G.act&&!G.done?'act':'')}" data-k="${k}" aria-label="${L('Petak jawapan','Answer box')} ${k+1}">${G.vals[k]}</button>`;
+function draw(){
+ const q=G.qs[G.i],A=$('#area');
+ if(q.type==='pick'){A.innerHTML=`<div class="opts">${q.opts.map((o,k)=>`<button class="opt ${G.done?(o.ok?'ok':G.vals.includes(k)?'no':''):''}" data-o="${k}" aria-pressed="${G.vals.includes(k)}">${o.t}</button>`).join('')}</div>`;
+  A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(G.done)return;const k=+b.dataset.o,j=G.vals.indexOf(k);j<0?(G.vals.push(k),G.vals.length>2&&G.vals.shift()):G.vals.splice(j,1);draw();controls()});return}
+ if(q.type==='fill'){let k=0;const parts=Array.from({length:q.n},(_,i)=>q.show&&q.show[i]!==null?`<span>${q.show[i]}</span>`:slot(k++));
+  A.innerHTML=`<div class="big">${q.left?`<span>${q.left}</span>`:''}<span class="big" style="margin:0">${parts.join('<span>:</span>')}</span></div>`}
+ else{const blocks=(n,c)=>`<i class="${c}"></i>`.repeat(n);
+  A.innerHTML=`<div class="bar" aria-hidden="true">${blocks(q.a,'')}${blocks(q.b,'b')}</div><div class="key"><span>${t(q.x)}</span><span>${t(q.y)}</span></div>
+  <div class="rows"><div class="row">${L('Nisbah kepada jumlah','Ratio to total')}<div>${slot(0)}:${slot(1)}</div></div><div class="row">${L('Pecahan','Fraction')}<div><span class="fr" style="gap:5px">${slot(2)}${slot(3)}</span></div></div><div class="row">${L('Perpuluhan','Decimal')}<div>${slot(4)}</div></div><div class="row">${L('Peratusan','Percentage')}<div>${slot(5)}%</div></div></div>`}
+ A.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{if(G.done)return;G.act=+b.dataset.k;draw();controls()});
+}
+function controls(){
+ const q=G.qs[G.i],C=$('#ctrl');if(G.done){C.innerHTML='';return}
+ const full=q.type==='pick'?G.vals.length===2:G.vals.every(v=>v!=='');
+ if(q.type==='pick')C.innerHTML=`<button class="btn" id="go" style="margin-top:22px" ${full?'':'disabled'}>${L('Semak jawapan','Check answer')}</button>`;
+ else{C.innerHTML=`<div class="pad">${['1','2','3','4','5','6','7','8','9','0','.','del'].map(k=>`<button data-p="${k}" aria-label="${k==='del'?L('Padam','Delete'):k==='.'?L('Titik perpuluhan','Decimal point'):k}" ${k==='.'&&q.type!=='part'?'disabled':''}>${k==='del'?L('Padam','Delete'):k}</button>`).join('')}<button class="go" id="go">${full?L('Semak jawapan','Check answer'):L('Petak seterusnya','Next box')}</button></div>`;
+  C.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>press(b.dataset.p))}
+ $('#go').onclick=()=>{if(full)check();else{const n=G.vals.length;for(let s=1;s<=n;s++){const k=(G.act+s)%n;if(G.vals[k]===''){G.act=k;break}}draw()}};
+}
+function press(k){
+ if(!G||G.done||!$('.pad'))return;let v=G.vals[G.act];
+ if(k==='del')v=v.slice(0,-1);else if(v.length<6&&!(k==='.'&&v.includes('.')))v+=k;
+ G.vals[G.act]=v;G.marks[G.act]='';draw();controls();
+}
+addEventListener('keydown',e=>{if(/^[0-9.]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('del');else if(e.key==='Enter'&&e.target.tagName!=='BUTTON')$('#go')?.click()});
+function check(){
+ const q=G.qs[G.i];let ok;
+ if(q.type==='pick')ok=G.vals.every(k=>q.opts[k].ok);
+ else{G.marks=q.ans.map((a,i)=>Math.abs(parseFloat(G.vals[i])-a)<1e-9?'ok':'no');ok=G.marks.every(m=>m==='ok')}
+ G.tries++;beep(ok);
+ if(!ok&&G.tries<2){G.fb='retry';
+  if(q.type!=='pick'){G.act=G.marks.indexOf('no');G.marks.forEach((m,i)=>{if(m==='no'){G.vals[i]='';G.marks[i]=''}})}else G.vals=[];
+ }else{G.done=true;G.ok=ok;G.pts=ok?(G.tries===1?20:10):0;G.score+=G.pts;G.res[G.i]=ok;G.fb='done'}
+ question(true);$('#fb').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function end(keep){
+ screen=()=>end(true);app.className='narrow';
+ const s=G.score>=90?3:G.score>=60?2:G.score>=30?1:0,l=G.l;store['s'+l]=Math.max(store['s'+l]||0,s);save();
+ const msg=[['Teruskan berlatih','Keep practising'],['Permulaan yang baik','A good start'],['Syabas, hampir sempurna','Well done, nearly perfect'],['Hebat! Pakar Nisbah','Brilliant! Ratio Expert']][s],n=G.res.filter(Boolean).length;
+ app.innerHTML=`<div class="top"><span style="flex:1"></span>${langBtn()}</div><div class="card end"><h2>${t(msg)}</h2>${star(s)}<div class="pts">${G.score}<small style="font-size:22px">/100</small></div><p style="font-weight:700">${L(`${n} daripada ${PER} soalan betul di Aras ${l+1}`,`${n} of ${PER} questions correct in Level ${l+1}`)}</p>
+ ${l<4?`<button class="btn" id="nx">${L('Aras','Level')} ${l+2}: ${t(LEVELS[l+1].name)}</button>`:''}<button class="btn alt" id="re">${L('Main semula aras ini','Replay this level')}</button><button class="btn alt" id="hm">${L('Kembali ke menu','Back to menu')}</button></div>`;
+ $('#nx')&&($('#nx').onclick=()=>intro(l+1));$('#re').onclick=()=>intro(l);$('#hm').onclick=home;if(keep!==true)scrollTo(0,0);
+}
+document.documentElement.lang=lang?'en':'ms';
+home();
+</script>
+ </body>
 </html>
